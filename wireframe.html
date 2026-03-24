@@ -497,6 +497,149 @@
       margin-left: 6px;
       vertical-align: middle;
     }
+    /* ===== THEME CONCEPT BOX ===== */
+    .theme-box {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .theme-box-eyebrow {
+      font-size: 9px;
+      color: #a0c4e0;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .theme-box-headline {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .theme-box-headline em {
+      color: #f0c040;
+      font-style: normal;
+    }
+    .theme-layer-row {
+      display: flex;
+      gap: 8px;
+    }
+    .theme-layer {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .theme-layer-icon {
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .theme-layer-name {
+      font-size: 9px;
+      color: #a0c4e0;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .theme-layer-topic {
+      font-size: 10px;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .theme-layer-point {
+      font-size: 8.5px;
+      color: #c0d8f0;
+      line-height: 1.4;
+    }
+    .theme-arrow {
+      display: flex;
+      align-items: center;
+      color: #f0c040;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    /* ===== MATOME (SUMMARY) SECTION ===== */
+    .matome-section {
+      border: 2px solid #1a3f6f;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .matome-header {
+      background: #1a3f6f;
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .matome-body {
+      padding: 14px 16px;
+      background: #f8fbff;
+    }
+    .matome-message {
+      font-size: 11px;
+      line-height: 1.85;
+      color: #333;
+      margin-bottom: 12px;
+      border-left: 3px solid #e8a020;
+      padding-left: 10px;
+    }
+    .matome-action-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .matome-action {
+      flex: 1;
+      background: #fff;
+      border: 1.5px solid #c8dff0;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    .matome-action-num {
+      width: 22px;
+      height: 22px;
+      background: #2c5f8a;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+    .matome-action-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #1a3f6f;
+      margin-bottom: 4px;
+    }
+    .matome-action-text {
+      font-size: 9.5px;
+      color: #555;
+      line-height: 1.55;
+    }
+    .matome-editorial {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 10px;
+      line-height: 1.7;
+      color: #555;
+      font-style: italic;
+    }
+    .matome-editorial strong {
+      color: #1a3f6f;
+      font-style: normal;
+    }
   </style>
 </head>
 <body>
@@ -540,6 +683,37 @@
       <div class="badge-title">住宅業界<br>AI取組率</div>
       <div class="badge-number">82<span class="badge-unit">%</span></div>
       <div class="badge-label">過去最高値<br>（2026年3月調査）</div>
+    </div>
+  </div>
+
+  <!-- ===== THEME CONCEPT BOX ===== -->
+  <div class="theme-box">
+    <div class="theme-box-eyebrow">vol.23 全体テーマ</div>
+    <div class="theme-box-headline">
+      「AIシフト、もう待てない」<br>
+      ― <em>業界・日常・自社</em>が、同時に動き出した2026年春
+    </div>
+    <div class="theme-layer-row">
+      <div class="theme-layer">
+        <div class="theme-layer-icon">🏢</div>
+        <div class="theme-layer-name">業界レベル</div>
+        <div class="theme-layer-topic">住宅DX取組率82%</div>
+        <div class="theme-layer-point">業界全体の<br>AI熱量が臨界点に</div>
+      </div>
+      <div class="theme-arrow">→</div>
+      <div class="theme-layer">
+        <div class="theme-layer-icon">📍</div>
+        <div class="theme-layer-name">日常レベル</div>
+        <div class="theme-layer-topic">Google Maps × Gemini</div>
+        <div class="theme-layer-point">誰でも使える<br>AIが当たり前に</div>
+      </div>
+      <div class="theme-arrow">→</div>
+      <div class="theme-layer">
+        <div class="theme-layer-icon">🏠</div>
+        <div class="theme-layer-name">自社レベル</div>
+        <div class="theme-layer-topic">AIPIX 2年間振り返り</div>
+        <div class="theme-layer-point">現在地を確認し<br>次の一手を決める</div>
+      </div>
     </div>
   </div>
 
@@ -688,6 +862,36 @@
       <div class="highlight-icon">🎓</div>
       <div class="highlight-title">③セミナーで振り返る</div>
       <div class="highlight-text">AIPIX 2年間のアーカイブは、自社のAI活用を棚卸しする絶好の機会。現在地を確認し、Phase 4へのアクションプランを一緒に設計しましょう。</div>
+    </div>
+  </div>
+
+  <!-- ===== MATOME (SUMMARY) ===== -->
+  <div class="matome-section">
+    <div class="matome-header">まとめ ― 今号が伝えたかったこと</div>
+    <div class="matome-body">
+      <div class="matome-message">
+        今号の3つのトピックは一本の線でつながっています。業界のAI導入率82%（マクロ）、Google MapsのGemini統合（ミクロ）、AIPIX 2年間の振り返り（アクション）。<strong>AIシフトはもう待てない段階に来ています。</strong>大切なのは、自社の現在地を正確に把握し、次の一手を具体的に決めることです。
+      </div>
+      <div class="matome-action-row">
+        <div class="matome-action">
+          <div class="matome-action-num">①</div>
+          <div class="matome-action-title">業界データで自社の立ち位置を確認</div>
+          <div class="matome-action-text">AIトレンドマップでPhaseを確認し、自社の現在地を言語化しましょう。</div>
+        </div>
+        <div class="matome-action">
+          <div class="matome-action-num">②</div>
+          <div class="matome-action-title">GoogleマップでGeminiを今日試す</div>
+          <div class="matome-action-text">スマートフォンで質問してみてください。MEO対策を考える第一歩になります。</div>
+        </div>
+        <div class="matome-action">
+          <div class="matome-action-num">③</div>
+          <div class="matome-action-title">セミナーアーカイブで自社を棚卸し</div>
+          <div class="matome-action-text">AIPIX 2年間の記録で現在地を確認し、Phase 4へのプランを設計しましょう。</div>
+        </div>
+      </div>
+      <div class="matome-editorial">
+        <strong>編集チームより：</strong> 来月でAIPIX提供開始から2年。「AIって何？」から始まった対話が、今では「Phase 4への移行をどう設計するか」という議論になっています。今号からはClaude 3 × Canvaの新環境でお届けします。次号もご期待ください。
+      </div>
     </div>
   </div>
 
