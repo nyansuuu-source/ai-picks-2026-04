@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Picks vol.23 ワイヤーフレーム（4月号）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    .page {
+      width: 794px;
+      min-height: 1123px;
+      background: #fff;
+      margin: 0 auto;
+      padding: 28px 32px;
+      border: 1px solid #ccc;
+      position: relative;
+    }
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .logo-block {}
+    .logo-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: #1a1a1a;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .logo-vol {
+      font-size: 14px;
+      font-weight: 700;
+      color: #555;
+      margin-left: 4px;
+    }
+    .header-right {
+      width: 180px;
+      height: 100px;
+      background: #e8e8e8;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+    }
+    /* ===== MAIN BANNER ===== */
+    .main-banner {
+      background: linear-gradient(135deg, #f0c040 0%, #e8a020 50%, #d4762a 100%);
+      border-radius: 10px;
+      padding: 16px 22px;
+      margin-bottom: 14px;
+    }
+    .banner-subtitle {
+      font-size: 11px;
+      color: #7a4a00;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .banner-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+    .banner-title span {
+      color: #c0392b;
+    }
+    /* ===== INTRO TEXT ===== */
+    .intro-section {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .intro-text {
+      flex: 1;
+      font-size: 11px;
+      line-height: 1.8;
+      color: #333;
+    }
+    .intro-highlight {
+      background: #fff8e1;
+      border-left: 4px solid #f0c040;
+      padding: 8px 12px;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #333;
+      border-radius: 0 6px 6px 0;
+    }
+    .intro-badge {
+      width: 130px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    .intro-badge .badge-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .intro-badge .badge-number {
+      font-size: 36px;
+      font-weight: 900;
+      color: #e8a020;
+      line-height: 1;
+    }
+    .intro-badge .badge-unit {
+      font-size: 12px;
+      color: #e8a020;
+      font-weight: 700;
+    }
+    .intro-badge .badge-label {
+      font-size: 9px;
+      color: #888;
+      margin-top: 4px;
+    }
+    /* ===== SECTION DIVIDER ===== */
+    .section-divider {
+      background: linear-gradient(90deg, #2c5f8a, #1a3f6f);
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 0;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-num {
+      background: #2c5f8a;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #1a3f6f;
+      line-height: 1.3;
+    }
+    /* ===== TOPIC SECTION ===== */
+    .topic-section {
+      background: #f8fbff;
+      border: 1px solid #c8dff0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .topic-section.green {
+      background: #f6fff6;
+      border-color: #b8dfc8;
+    }
+    .topic-section.amber {
+      background: #fffcf0;
+      border-color: #e0d090;
+    }
+    .topic-content {
+      display: flex;
+      gap: 14px;
+    }
+    .topic-text {
+      flex: 1;
+      font-size: 11px;
+      line-height: 1.8;
+      color: #333;
+    }
+    .topic-image {
+      width: 160px;
+      height: 100px;
+      background: #e0e8f0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #888;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .topic-section.green .topic-image {
+      background: #d0e8d8;
+    }
+    .topic-section.amber .topic-image {
+      background: #f0e8c0;
+    }
+    /* ===== STAT BOX ===== */
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: #2c5f8a;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 9px;
+      color: #666;
+      margin-top: 2px;
+    }
+    /* ===== 3-STEP SECTION ===== */
+    .step-section {
+      margin: 14px 0;
+    }
+    .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .step-row {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+    }
+    .step-item {
+      flex: 1;
+      background: #f0f5fa;
+      border: 1px solid #c8dff0;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      position: relative;
+    }
+    .step-item + .step-item {
+      margin-left: 8px;
+    }
+    .step-item::after {
+      content: '▶';
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      color: #aaa;
+      z-index: 1;
+    }
+    .step-item:last-child::after { display: none; }
+    .step-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: #2c5f8a;
+    }
+    .step-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 3px 0;
+    }
+    .step-img {
+      width: 100%;
+      height: 55px;
+      background: #d8e8f0;
+      border-radius: 4px;
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: #888;
+    }
+    .step-desc {
+      font-size: 9.5px;
+      color: #555;
+      line-height: 1.5;
+    }
+    /* ===== HIGHLIGHT BOXES ===== */
+    .highlight-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .highlight-box {
+      flex: 1;
+      background: #fff;
+      border: 1.5px solid #2c5f8a;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .highlight-box.green { border-color: #2c8a5f; }
+    .highlight-box.amber { border-color: #c89020; }
+    .highlight-icon {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .highlight-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1a3f6f;
+      margin-bottom: 5px;
+    }
+    .highlight-box.green .highlight-title { color: #1a4f3f; }
+    .highlight-box.amber .highlight-title { color: #5f4a00; }
+    .highlight-text {
+      font-size: 10px;
+      color: #444;
+      line-height: 1.6;
+    }
+    /* ===== ARCHIVE SECTION ===== */
+    .archive-section {
+      background: linear-gradient(135deg, #f8f0ff, #ecdff8);
+      border: 1px solid #c8a8e0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .archive-inner {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .archive-card {
+      flex: 1;
+      background: #fff;
+      border-radius: 6px;
+      padding: 10px;
+      border: 1px solid #ddd;
+    }
+    .archive-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5a2d82;
+      margin-bottom: 4px;
+    }
+    .archive-card-img {
+      width: 100%;
+      height: 50px;
+      background: #e8d8f8;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+    .archive-card-text {
+      font-size: 9.5px;
+      color: #555;
+      line-height: 1.5;
+    }
+    /* ===== TOOL SECTION ===== */
+    .tool-section {
+      background: #1a3f6f;
+      color: #fff;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .tool-section-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .tool-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .tool-badge {
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex: 1;
+    }
+    .tool-plus {
+      font-size: 20px;
+      font-weight: 900;
+      color: #f0c040;
+    }
+    .tool-desc {
+      font-size: 10.5px;
+      line-height: 1.7;
+      color: #cce0f0;
+      flex: 2;
+    }
+    /* ===== ROADMAP ===== */
+    .roadmap-section {
+      background: #f0f5fa;
+      border: 1px solid #c8dff0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .roadmap-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1a3f6f;
+      margin-bottom: 8px;
+    }
+    .roadmap-row {
+      display: flex;
+      gap: 0;
+    }
+    .roadmap-phase {
+      flex: 1;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 4px;
+      background: #dce8f4;
+      font-size: 9px;
+      color: #555;
+      position: relative;
+    }
+    .roadmap-phase + .roadmap-phase {
+      margin-left: 4px;
+    }
+    .roadmap-phase.active {
+      background: #2c5f8a;
+      color: #fff;
+      font-weight: 700;
+    }
+    .roadmap-phase-num {
+      font-size: 11px;
+      font-weight: 700;
+      display: block;
+    }
+    /* ===== FOOTER ===== */
+    .footer {
+      border-top: 2px solid #2c5f8a;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-text {
+      font-size: 9px;
+      color: #888;
+    }
+    .footer-logo {
+      font-size: 13px;
+      font-weight: 900;
+      color: #2c5f8a;
+    }
+    /* ===== LABEL TAGS ===== */
+    .tag {
+      display: inline-block;
+      background: #2c5f8a;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+    .tag.green { background: #2c8a5f; }
+    .tag.amber { background: #c89020; }
+    .tag.purple { background: #5a2d82; }
+    .new-badge {
+      display: inline-block;
+      background: #c0392b;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    /* ===== THEME CONCEPT BOX ===== */
+    .theme-box {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .theme-box-eyebrow {
+      font-size: 9px;
+      color: #a0c4e0;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .theme-box-headline {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .theme-box-headline em {
+      color: #f0c040;
+      font-style: normal;
+    }
+    .theme-layer-row {
+      display: flex;
+      gap: 8px;
+    }
+    .theme-layer {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .theme-layer-icon {
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .theme-layer-name {
+      font-size: 9px;
+      color: #a0c4e0;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .theme-layer-topic {
+      font-size: 10px;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .theme-layer-point {
+      font-size: 8.5px;
+      color: #c0d8f0;
+      line-height: 1.4;
+    }
+    .theme-arrow {
+      display: flex;
+      align-items: center;
+      color: #f0c040;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    /* ===== MATOME (SUMMARY) SECTION ===== */
+    .matome-section {
+      border: 2px solid #1a3f6f;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .matome-header {
+      background: #1a3f6f;
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .matome-body {
+      padding: 14px 16px;
+      background: #f8fbff;
+    }
+    .matome-message {
+      font-size: 11px;
+      line-height: 1.85;
+      color: #333;
+      margin-bottom: 12px;
+      border-left: 3px solid #e8a020;
+      padding-left: 10px;
+    }
+    .matome-action-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .matome-action {
+      flex: 1;
+      background: #fff;
+      border: 1.5px solid #c8dff0;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    .matome-action-num {
+      width: 22px;
+      height: 22px;
+      background: #2c5f8a;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+    .matome-action-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #1a3f6f;
+      margin-bottom: 4px;
+    }
+    .matome-action-text {
+      font-size: 9.5px;
+      color: #555;
+      line-height: 1.55;
+    }
+    .matome-editorial {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 10px;
+      line-height: 1.7;
+      color: #555;
+      font-style: italic;
+    }
+    .matome-editorial strong {
+      color: #1a3f6f;
+      font-style: normal;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="logo-block">
+      <div class="logo-title">AI Picks <span class="logo-vol">vol.23</span></div>
+      <div style="font-size:11px; color:#888; margin-top:2px;">2026年4月号</div>
+    </div>
+    <div class="header-right">
+      [ロゴ／<br>ビジュアル<br>イメージ]
+    </div>
+  </div>
+
+  <!-- ===== MAIN BANNER ===== -->
+  <div class="main-banner">
+    <div class="banner-subtitle">住宅業界のAI活用、いよいよ本格フェーズへ</div>
+    <div class="banner-title">
+      業界AI導入率<span>82%</span>達成！<br>
+      熱量最高潮の今、あなたの会社はどこにいる？
+    </div>
+  </div>
+
+  <!-- ===== INTRO SECTION ===== -->
+  <div class="intro-section">
+    <div class="intro-text">
+      <p>前号「AI Picks vol.22」では、AI接客システム<strong>「My Home Robo」</strong>の進化と、実務でAIを"使いこなす"フェーズへの移行を紹介しました。</p>
+      <br>
+      <p>今月は、<strong>住宅業界のAI導入率が過去最高の82%</strong>に達したという衝撃のデータを起点に、業界全体を包む熱量の正体に迫ります。さらに、日常に溶け込む<strong>Google Maps × Gemini</strong>の新機能や、2年間のAIPIXの歩みを振り返るセミナーアーカイブもお届けします。</p>
+      <br>
+      <div class="intro-highlight">
+        <strong>今号の3本柱：</strong><br>
+        ① 住宅DX取組率82%の衝撃と業界の熱量<br>
+        ② Google Maps × Gemini統合：身近になったAI検索<br>
+        ③ AIPIX 2年間の振り返り＆セミナーアーカイブ
+      </div>
+    </div>
+    <div class="intro-badge">
+      <div class="badge-title">住宅業界<br>AI取組率</div>
+      <div class="badge-number">82<span class="badge-unit">%</span></div>
+      <div class="badge-label">過去最高値<br>（2026年3月調査）</div>
+    </div>
+  </div>
+
+  <!-- ===== THEME CONCEPT BOX ===== -->
+  <div class="theme-box">
+    <div class="theme-box-eyebrow">vol.23 全体テーマ</div>
+    <div class="theme-box-headline">
+      「AIシフト、もう待てない」<br>
+      ― <em>業界・日常・自社</em>が、同時に動き出した2026年春
+    </div>
+    <div class="theme-layer-row">
+      <div class="theme-layer">
+        <div class="theme-layer-icon">🏢</div>
+        <div class="theme-layer-name">業界レベル</div>
+        <div class="theme-layer-topic">住宅DX取組率82%</div>
+        <div class="theme-layer-point">業界全体の<br>AI熱量が臨界点に</div>
+      </div>
+      <div class="theme-arrow">→</div>
+      <div class="theme-layer">
+        <div class="theme-layer-icon">📍</div>
+        <div class="theme-layer-name">日常レベル</div>
+        <div class="theme-layer-topic">Google Maps × Gemini</div>
+        <div class="theme-layer-point">誰でも使える<br>AIが当たり前に</div>
+      </div>
+      <div class="theme-arrow">→</div>
+      <div class="theme-layer">
+        <div class="theme-layer-icon">🏠</div>
+        <div class="theme-layer-name">自社レベル</div>
+        <div class="theme-layer-topic">AIPIX 2年間振り返り</div>
+        <div class="theme-layer-point">現在地を確認し<br>次の一手を決める</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION DIVIDER ===== -->
+  <div class="section-divider">ー AIは「試す」から「変える」フェーズへ ー</div>
+
+  <!-- ===== TOPIC 1: 住宅DX ===== -->
+  <div class="topic-section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">住宅業界のAI導入率が過去最高82%！<br>業界の熱量と、先進企業が動き出した理由</div>
+    </div>
+    <div class="tag">住宅DXトレンド</div>
+    <div class="topic-content">
+      <div class="topic-text">
+        <p>2026年3月に発表された調査で、住宅業界のAI活用取組率が<strong>82%</strong>と過去最高を記録。DX化の遅れが指摘されてきた業界が、ついに本格的なAI活用フェーズへ移行しました。</p>
+        <br>
+        <p>背景には、<strong>住宅専門のAI学校の設立</strong>や、施工事例のSEO・MEOブラッシュアップなど「即効性のある活用」が現場で広がっていることがあります。AIPIXメンバーがクライアント訪問の中で実感した、業界の体温の上昇をリポートします。</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-value">82%</div>
+            <div class="stat-label">AI取組率（過去最高）</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" style="color:#2c8a5f;">4社</div>
+            <div class="stat-label">AIPIX訪問クライアント</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" style="color:#c89020;">100</div>
+            <div class="stat-label">AI活用ロードマップ本</div>
+          </div>
+        </div>
+      </div>
+      <div class="topic-image">[住宅業界AI統計グラフ<br>または<br>イメージ写真]</div>
+    </div>
+
+    <!-- AI活用ロードマップ -->
+    <div class="roadmap-section" style="margin-top:12px; background:#fff; border-color:#c8dff0;">
+      <div class="roadmap-title">■ AIトレンドマップ ― あなたの会社のフェーズは？</div>
+      <div class="roadmap-row">
+        <div class="roadmap-phase"><span class="roadmap-phase-num">Phase 1</span>認知・学習</div>
+        <div class="roadmap-phase"><span class="roadmap-phase-num">Phase 2</span>実験・試行</div>
+        <div class="roadmap-phase"><span class="roadmap-phase-num">Phase 3</span>業務適用</div>
+        <div class="roadmap-phase active"><span class="roadmap-phase-num">Phase 4</span>オペレーション変革<span class="new-badge">NOW</span></div>
+        <div class="roadmap-phase"><span class="roadmap-phase-num">Phase 5</span>全社AX</div>
+      </div>
+      <p style="font-size:9.5px; color:#555; margin-top:8px; line-height:1.6;">多くの先進企業がPhase 4「部門でのオペレーション変革」へ移行中。自社のポジションを確認し、次のアクションを設計しましょう。</p>
+    </div>
+  </div>
+
+  <!-- ===== TOPIC 2: Google Maps × Gemini ===== -->
+  <div class="topic-section green">
+    <div class="section-header">
+      <div class="section-num" style="background:#2c8a5f;">2</div>
+      <div class="section-title" style="color:#1a4f3f;">GoogleマップにGeminiが統合！<br>AIに聞くように検索する時代が、日常に</div>
+    </div>
+    <div class="tag green">AIトレンドマップ</div>
+    <div class="topic-content">
+      <div class="topic-text">
+        <p>「近くのコワーキングスペース、単発で使えて料金が安いところは？」― そんな質問を、今やGoogleマップの中でGeminiに直接投げかけることができます。</p>
+        <br>
+        <p>スペシャリストでなくても、<strong>AIと会話するように情報収集</strong>できる時代が本格到来。住宅業界でも「MEO × AI検索」の掛け合わせが新たな集客導線として注目されています。</p>
+      </div>
+      <div class="topic-image" style="background:#d0e8d8;">[Google Maps<br>Gemini機能<br>スクリーンショット<br>イメージ]</div>
+    </div>
+
+    <!-- 3-STEP: Google Maps活用フロー -->
+    <div class="step-section">
+      <div class="step-label">■ Google Maps × Gemini 活用フロー（住宅会社の場合）</div>
+      <div class="step-row">
+        <div class="step-item" style="background:#eef6ee; border-color:#b8dfc8;">
+          <div class="step-num">Step 1</div>
+          <div class="step-name">ユーザーが質問入力</div>
+          <div class="step-img" style="background:#c8e8c8;">[検索画面イメージ]</div>
+          <div class="step-desc">「子育て世帯向けの平屋モデルハウスがある工務店」のように自然言語で検索</div>
+        </div>
+        <div class="step-item" style="background:#eef6ee; border-color:#b8dfc8;">
+          <div class="step-num">Step 2</div>
+          <div class="step-name">GeminiがAI回答</div>
+          <div class="step-img" style="background:#c8e8c8;">[AI回答イメージ]</div>
+          <div class="step-desc">地図上の施設情報＋口コミ＋営業時間を統合してAIが回答文を生成</div>
+        </div>
+        <div class="step-item" style="background:#eef6ee; border-color:#b8dfc8;">
+          <div class="step-num">Step 3</div>
+          <div class="step-name">集客・問い合わせへ</div>
+          <div class="step-img" style="background:#c8e8c8;">[コンバージョンイメージ]</div>
+          <div class="step-desc">AIに選ばれた会社が上位に表示され、自然流入・問い合わせへ直結</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOPIC 3: Archive & 2-Year Review ===== -->
+  <div class="archive-section">
+    <div class="section-header">
+      <div class="section-num" style="background:#5a2d82;">3</div>
+      <div class="section-title" style="color:#3d1a60;">AIPIX 2年間の歩みを振り返る<br>阿部なつ美のセミナーアーカイブ公開</div>
+    </div>
+    <div class="tag purple">セミナーアーカイブ</div>
+    <p style="font-size:11px; line-height:1.7; color:#333;">来月でAIPIX提供開始から<strong>2年間</strong>が経過します。この節目に、クライアントがAI活用においてどれだけ成長できたかを振り返ります。阿部なつ美によるセミナーのアーカイブを活用し、自社のAIステップを再確認しましょう。</p>
+    <div class="archive-inner">
+      <div class="archive-card">
+        <div class="archive-card-title">AI活用ステップ入門編</div>
+        <div class="archive-card-img">[サムネイル]</div>
+        <div class="archive-card-text">AI導入の第一歩：ツール選択から業務適用まで</div>
+      </div>
+      <div class="archive-card">
+        <div class="archive-card-title">住宅業界特化 活用事例集</div>
+        <div class="archive-card-img">[サムネイル]</div>
+        <div class="archive-card-text">間取り提案・施工事例のAI文章化・集客自動化</div>
+      </div>
+      <div class="archive-card">
+        <div class="archive-card-title">AXロードマップ実践ガイド</div>
+        <div class="archive-card-img">[サムネイル]</div>
+        <div class="archive-card-text">Phase 4への移行を支援する100本ロードマップ解説</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL ANNOUNCEMENT ===== -->
+  <div class="tool-section">
+    <div class="tool-section-title">新発表 ｜ コンテンツ制作が変わる：Claude 3 × Canva 連携スタート</div>
+    <div class="tool-row">
+      <div class="tool-badge">Claude 3</div>
+      <div class="tool-plus">×</div>
+      <div class="tool-badge">Canva</div>
+      <div class="tool-desc">
+        Claude 3とCanvaが公式インターフェースで接続可能に。AIが生成したテキスト・構成をそのままCanvaのデザイン素材として活用でき、<strong style="color:#f0c040;">AIPIX資料作成がミーティング内で完結</strong>する新環境が整いました。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3 HIGHLIGHT POINTS ===== -->
+  <div class="highlight-row">
+    <div class="highlight-box">
+      <div class="highlight-icon">📊</div>
+      <div class="highlight-title">①業界データを読む</div>
+      <div class="highlight-text">82%というデータは「自社がどこにいるか」を知るためのバロメーター。遅れているのか、先端にいるのかを冷静に分析することが最初のアクション。</div>
+    </div>
+    <div class="highlight-box green">
+      <div class="highlight-icon">🗺️</div>
+      <div class="highlight-title">②身近なAIを試す</div>
+      <div class="highlight-text">GoogleマップのGemini機能は今すぐ使える。住宅会社としてのMEO対策を見直し、AIに検索されやすい会社プロフィールへのアップデートを検討しよう。</div>
+    </div>
+    <div class="highlight-box amber">
+      <div class="highlight-icon">🎓</div>
+      <div class="highlight-title">③セミナーで振り返る</div>
+      <div class="highlight-text">AIPIX 2年間のアーカイブは、自社のAI活用を棚卸しする絶好の機会。現在地を確認し、Phase 4へのアクションプランを一緒に設計しましょう。</div>
+    </div>
+  </div>
+
+  <!-- ===== MATOME (SUMMARY) ===== -->
+  <div class="matome-section">
+    <div class="matome-header">まとめ ― 今号が伝えたかったこと</div>
+    <div class="matome-body">
+      <div class="matome-message">
+        今号の3つのトピックは一本の線でつながっています。業界のAI導入率82%（マクロ）、Google MapsのGemini統合（ミクロ）、AIPIX 2年間の振り返り（アクション）。<strong>AIシフトはもう待てない段階に来ています。</strong>大切なのは、自社の現在地を正確に把握し、次の一手を具体的に決めることです。
+      </div>
+      <div class="matome-action-row">
+        <div class="matome-action">
+          <div class="matome-action-num">①</div>
+          <div class="matome-action-title">業界データで自社の立ち位置を確認</div>
+          <div class="matome-action-text">AIトレンドマップでPhaseを確認し、自社の現在地を言語化しましょう。</div>
+        </div>
+        <div class="matome-action">
+          <div class="matome-action-num">②</div>
+          <div class="matome-action-title">GoogleマップでGeminiを今日試す</div>
+          <div class="matome-action-text">スマートフォンで質問してみてください。MEO対策を考える第一歩になります。</div>
+        </div>
+        <div class="matome-action">
+          <div class="matome-action-num">③</div>
+          <div class="matome-action-title">セミナーアーカイブで自社を棚卸し</div>
+          <div class="matome-action-text">AIPIX 2年間の記録で現在地を確認し、Phase 4へのプランを設計しましょう。</div>
+        </div>
+      </div>
+      <div class="matome-editorial">
+        <strong>編集チームより：</strong> 来月でAIPIX提供開始から2年。「AIって何？」から始まった対話が、今では「Phase 4への移行をどう設計するか」という議論になっています。今号からはClaude 3 × Canvaの新環境でお届けします。次号もご期待ください。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer" style="margin-top:16px;">
+    <div class="footer-text">AI Picks 2026年4月号 ｜ ワイヤーフレーム（制作用）</div>
+    <div class="footer-logo">AI Picks vol.23</div>
+  </div>
+
+</div>
+</body>
+</html>
